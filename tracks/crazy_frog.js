@@ -1,7 +1,7 @@
 setCps(110 / 60 / 4)
 
 // prettier-ignore
-window.kb = await midikeys('MPK mini Play mk3 MIDI 1')
+// window.kb = await midikeys('MPK mini Play mk3 MIDI 1')
 
 // prettier-ignore
 await import('https://cdn.jsdelivr.net/gh/Quellens/strudel-projects@main/scripts/glossing.js')
@@ -54,6 +54,7 @@ $vibes: s("gm_synth_brass_2")
   .delay(0.07)
   .gain(0.45)
   .postgain(PHASE === 5)
+  ._punchcard()
 
 $bass: midichan("1")
   .s("piano")
@@ -68,6 +69,7 @@ $bass: midichan("1")
 >*16`.as("note:clip"),
   )
   .postgain(PHASE !== 1)
+  ._spectrum()
 
 $bridge: midichan("1")
   .s("gm_fx_crystal")
@@ -85,3 +87,4 @@ $bridge: midichan("1")
   .gain(0.67)
   .postgain(0)
   .postgain(PHASE === 7)
+  ._punchcard()
